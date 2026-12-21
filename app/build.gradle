@@ -1,2 +1,23 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { namespace 'br.com.digitalsolucoes.minhaloja'; compileSdk 35; defaultConfig { applicationId 'br.com.digitalsolucoes.minhaloja'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0' } }
+android {
+ namespace 'br.com.digitalsolucoes.minhaloja'
+ compileSdk 35
+ defaultConfig {
+ applicationId 'br.com.digitalsolucoes.minhaloja'
+ minSdk 23
+ targetSdk 35
+ versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '5').toInteger() + 100
+ versionName '1.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '5')
+ }
+ signingConfigs {
+ release {
+ if (System.getenv('ANDROID_KEYSTORE_PATH')) {
+ storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+ storePassword System.getenv('ANDROID_STORE_PASSWORD')
+ keyAlias System.getenv('ANDROID_KEY_ALIAS')
+ keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+ }
+ }
+ }
+ buildTypes { release { signingConfig signingConfigs.release } }
+}
