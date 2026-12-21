@@ -1,3 +1,3 @@
 package br.com.digitalsolucoes.minhaloja;
 import android.app.Activity;import android.os.Bundle;import android.webkit.WebView;
-public class MainActivity extends Activity {public void onCreate(Bundle b){super.onCreate(b);WebView w=new WebView(this);w.getSettings().setJavaScriptEnabled(true);w.getSettings().setDomStorageEnabled(true);setContentView(w);w.loadUrl("file:///android_asset/index.html");}}
+public class MainActivity extends Activity {public void onCreate(Bundle b){super.onCreate(b);WebView w=new WebView(this);w.getSettings().setJavaScriptEnabled(true);w.getSettings().setTextZoom(100);w.getSettings().setUseWideViewPort(true);w.getSettings().setLoadWithOverviewMode(true);w.getSettings().setDomStorageEnabled(true);setContentView(w);w.loadUrl("file:///android_asset/index.html");}}
